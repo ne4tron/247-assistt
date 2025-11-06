@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>247 Assist</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./assets/logo.jpg" alt="247 Assist" class="logo"/>
+      <div class="brand-text">
+        <div class="title">247 Assist</div>
+        <div class="tag">Your reliable errand partner, anytime — 24/7.</div>
+      </div>
+    </div>
+    <div id="auth-controls" class="auth-controls"></div>
+  </header>
+
+  <main id="app">
+    <section id="home" class="page container">
+      <div class="hero card glass">
+        <div class="hero-left">
+          <h1 class="headline">Help, delivered — anytime</h1>
+          <p class="lead">Post errands, hire assistants, and pay securely with Paystack.</p>
+          <div class="cta">
+            <button id="btn-new" class="btn primary elevated">+ New Errand</button>
+            <button id="btn-assist" class="btn ghost">Browse Assistants</button>
+          </div>
+        </div>
+        <div class="hero-right animate-blob">
+          <svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0%" stop-color="#FF6B00"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient></defs>
+            <rect width="220" height="220" rx="44" fill="url(#g)"></rect>
+          </svg>
+        </div>
+      </div>
+
+      <div id="errand-list" class="grid mt"></div>
+    </section>
+
+    <section id="create" class="page container hidden">
+      <div class="card form-card">
+        <h2>Create a new errand</h2>
+        <input id="title" placeholder="Title" />
+        <textarea id="description" placeholder="Details"></textarea>
+        <div class="row">
+          <input id="price" placeholder="Price" />
+          <select id="currency">
+            <option value="NGN">₦ Naira</option>
+            <option value="USD">$ USD</option>
+            <option value="GBP">£ GBP</option>
+          </select>
+        </div>
+        <div class="row actions-row">
+          <button id="post-errand" class="btn primary elevated">Post Errand</button>
+          <button id="cancel-create" class="btn ghost">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="page container hidden">
+      <h2>Available errands</h2>
+      <div id="assist-list" class="grid"></div>
+    </section>
+
+    <section id="admin" class="page container hidden">
+      <h2>Admin Dashboard</h2>
+      <div id="admin-content" class="card"></div>
+    </section>
+
+    <section id="profile" class="page container hidden">
+      <div class="card form-card">
+        <h2>Profile</h2>
+        <div id="profile-info"></div>
+        <div class="row actions-row"><button id="logout" class="btn ghost">Logout</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 247 Assist — Your reliable errand partner, anytime — 24/7.</div>
+  </footer>
+
+  <!-- Firebase v9 modular CDN -->
+  <script type="module" src="./assets/app.js"></script>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+</body>
+</html>
